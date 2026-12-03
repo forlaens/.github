@@ -5,7 +5,7 @@ These cost-control rules apply to this Forlæns-owned repository. Before the fir
 ## Local development and GitHub Actions costs
 
 - Run the actual test, lint, static-analysis, security and browser tools locally. Use focused checks while iterating and complete the required local validation of changed surfaces before opening a ready PR. An AI review supplements execution evidence.
-- Finish development locally and batch related corrections before pushing. Use a draft PR when deliberately unfinished work needs sharing; enable the final cloud validation when it becomes ready. Do not use repeated pushes, ready/draft toggles or blind reruns as the normal debugging loop.
+- Finish development locally and batch related corrections before pushing. Create a draft PR only when Tobias explicitly approves sharing the unfinished work. Do not use repeated pushes, ready/draft toggles or blind reruns as the normal debugging loop.
 - On a CI failure, inspect the failing job and its evidence, reproduce and fix locally, then run the affected checks before one corrective push. Rerun a failed job only when there is evidence of a transient infrastructure failure. Report unavailable local dependencies and remaining verification gaps; preserve the required cloud checks.
 - Match checks to the change. Review documentation-only edits, run `git diff --check` and the local secret scan. Product, dependency, test and workflow changes must retain their applicable functional, browser, database and accessibility coverage. Preserve established stronger project requirements.
 - Keep one independent final cloud validation of the finished revision. Avoid identical full push and PR suites. Changes after validation require new relevant validation; a green result for older code is insufficient. Do not use `skip ci`, disable required checks or bypass local hooks to make a release pass.
@@ -20,3 +20,16 @@ These cost-control rules apply to this Forlæns-owned repository. Before the fir
 AGENTS.md directs agents. Required status checks, workflow guards and account budgets provide technical enforcement; do not claim this file alone prevents other users or tools from running Actions. This file must be committed in the target repository; the organization's `.github` repository is not automatically inherited as AGENTS.md.
 
 Source: Tobias' approved cost-control plan, 2026-10-30, and explicit instructions for current and future repositories, 2026-10-31. Scope: Forlæns-owned repositories. Refresh on an explicit policy change or verified changes in billing, workflow behavior or instruction discovery.
+
+## Local result and publication approval
+
+Implement, test, and commit related changes as one coherent local work package.
+Show the actual diff or preview, the local check results, and material environment
+or coverage gaps. Wait for Tobias's explicit approval of that tested result
+before pushing or creating any PR, including a draft. Approval of a plan or a
+coding request alone does not approve publication. This applies to repositories
+owned by TobiasNyhuus or forlaens. After approved publication, retain the combined
+handoff for GitHub checks, merge, and deployment.
+
+Source: Tobias's explicit choices, 2026-12-03, KID-20261203-OWN-REPOS-LOCAL-APPROVAL.
+Refresh on a newer explicit publication instruction or ownership change.
