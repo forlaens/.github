@@ -25,10 +25,10 @@ checks before publishing a ready pull request. GitHub performs the final
 independent validation. Reuse that validation for deployment only when the
 tested Git tree and all required checks match the deployed revision.
 
-Batch related corrections before pushing. Keep unfinished work local or use a
-draft pull request when sharing it is useful. Publish a ready pull request after
-the applicable local checks pass. Investigate failed CI locally before pushing
-a tested correction; do not use repeated pushes or blind reruns for debugging.
+Batch related corrections locally. For assistant-managed changes, show the
+finished diff or preview and local check results, then wait for Tobias's explicit
+publication approval before pushing or opening a pull request. Approval of a plan alone does not authorize
+publication. Investigate failed CI locally before preparing a tested correction.
 Report local environment gaps without weakening the independent cloud gates.
 
 New Forlæns repositories must include a tracked root `AGENTS.md`, using
